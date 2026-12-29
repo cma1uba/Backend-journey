@@ -1,0 +1,6 @@
+# Backend Journey
+
+My journey learning MERN stack backend .
+
+Day 3 -Built a Node.js JSON API with modules and dotenv.
+Run: npm install then npm run dev
