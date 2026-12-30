@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Lunch",
+    "amount": 150
+  },
+  {
+    "id": 2,
+    "name": "Yango",
+    "amount": 80
+  }
+]
