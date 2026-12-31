@@ -8,5 +8,10 @@
     "id": 2,
     "name": "Yango",
     "amount": 80
+  },
+  {
+    "id": 3,
+    "name": "Airtime",
+    "amount": 50
   }
 ]
