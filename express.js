@@ -1,5 +1,10 @@
 import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import Expense from './expenseSchema.js';
 import fs from 'node:fs'
+    
+dotenv.config();
 
 const app = express();
 app.use(express.json())
@@ -14,12 +19,12 @@ app.get('/api/todos', (req, res) => {
     res.json(todos)
 })
 
-app.get('/api/expenses', (req, res) => {
-    const expenses = JSON.parse(fs.readFileSync('expenses.json', 'utf-8'))
+app.get('/api/expenses', async (req, res) => {
+    const expenses = await Expense.find()
     res.json(expenses)
 })
-app.get('/api/expenses/total', (req, res) => {
-    const expenses = JSON.parse(fs.readFileSync('expenses.json', 'utf-8'))
+app.get('/api/expenses/total', async (req, res) => {
+    const expenses = await Expense.find()
     const total = expenses.reduce((sum, e) => sum + e.amount, 0)
     res.json({total: total})
 })
@@ -32,17 +37,18 @@ app.get('/hello/:name', (req, res) => {
     res.send(`Hello ${req.params.name}`)
 })
 
-app.post('/api/expenses', (req, res) => {
-    const expenses = JSON.parse(fs.readFileSync('expenses.json', 'utf-8'))
-    const newExpense = {
-        id: expenses.length + 1,
+app.post('/api/expenses', async (req, res) => {
+    const newExpense = new Expense ({
         name: req.body.name,
         amount: req.body.amount
-    }
-    expenses.push(newExpense)
-    fs.writeFileSync('expenses.json', JSON.stringify(expenses, null, 2))
+    })
+    await newExpense.save()
     res.json(newExpense)
 })
+
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('Connected to MongoDB'))
+    .catch((error) => console.error('Error connecting to MongoDB:', error))
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`)
